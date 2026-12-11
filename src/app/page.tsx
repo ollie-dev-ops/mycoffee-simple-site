@@ -49,7 +49,7 @@ export default function Home() {
             </div>
             <VisitActions />
             <p className="hero-service-note">
-              店內提供內用與外帶；外送資訊請洽門市。iCHEF 公開頁供瀏覽菜單；訂購／付款依門市或該官方頁公告為準。
+              店內提供內用與外帶；外送可在 <ExternalLink href={site.links.ubereats}>Uber Eats</ExternalLink>、<ExternalLink href={site.links.foodpanda}>foodpanda</ExternalLink> 點。iCHEF 公開頁供瀏覽菜單；訂購／付款依門市或該官方頁公告為準。
             </p>
           </div>
 
@@ -82,7 +82,7 @@ export default function Home() {
             <p className="section-label">品牌故事</p>
             <h2 id="story-title">那杯榛果香，<br />換下一代來煮。</h2>
             <p>
-              從迪麥便利商店到法市咖啡，二十年前，我們把當年風靡一時的榛果咖啡帶進台灣。休息了一段時間後，兒子接手，在中壢重新開了買咖啡——咖啡變得更講究了，但我們想留下的，還是那份面對面的人情味。
+              從迪麥便利商店到法市咖啡，二十年前，我們賣起當年風靡一時的榛果咖啡。休息了一段時間後，兒子接手，在中壢重新開了買咖啡——咖啡變得更講究了，但我們想留下的，還是那份面對面的人情味。
             </p>
             <Link className="text-link" href="/story">閱讀完整品牌故事</Link>
           </div>
@@ -165,7 +165,7 @@ export default function Home() {
             <p className="section-label">來店資訊</p>
             <h2 id="visit-title">中央東路 52 號，來喝杯咖啡。</h2>
             <p className="visit-service-note">
-              歡迎內用與到店外帶；外送資訊請洽門市（<a href={`tel:${site.telephone}`}>{site.displayPhone}</a>）。
+              歡迎內用與到店外帶；外送請上 <ExternalLink href={site.links.ubereats}>Uber Eats</ExternalLink> 或 <ExternalLink href={site.links.foodpanda}>foodpanda</ExternalLink>，也可以來電（<a href={`tel:${site.telephone}`}>{site.displayPhone}</a>）。
             </p>
           </div>
           <div className="visit-actions-panel">

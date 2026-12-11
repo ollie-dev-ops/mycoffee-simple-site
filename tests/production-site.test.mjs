@@ -140,8 +140,9 @@ test("the homepage integrates verified dine-in, takeout, and delivery clarity", 
   assert.match(html, /<nav class="site-nav" aria-label="頁面導覽"><a href="\/story">品牌故事<\/a><a href="\/#coffee">咖啡與輕食<\/a><a href="\/coffee">咖啡豆與濾掛<\/a><a href="\/visit">交通與來店<\/a><\/nav>/)
 
   // Integrated service context
-  assert.match(html, /店內提供內用與外帶；外送資訊請洽門市/)
-  assert.match(html, /歡迎內用與到店外帶；外送資訊請洽門市/)
+  assert.match(html, /店內提供內用與外帶；外送可在 <a[^>]+href="https:\/\/www\.ubereats\.com\/tw\/store\/[^"]+"[^>]*>Uber Eats<\/a>、<a[^>]+href="https:\/\/www\.foodpanda\.com\.tw\/restaurant\/cx7j\/[^"]+"[^>]*>foodpanda<\/a>/)
+  assert.match(html, /歡迎內用與到店外帶；外送請上 <a[^>]+>Uber Eats<\/a> 或 <a[^>]+>foodpanda<\/a>/)
+  assert.doesNotMatch(html, /外送資訊請洽門市/)
 
   // Nuanced menu platform note
   assert.match(html, /iCHEF 公開頁供瀏覽菜單；訂購／付款依門市或該官方頁公告為準/)
