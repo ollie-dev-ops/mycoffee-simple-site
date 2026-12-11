@@ -38,10 +38,10 @@ export default function Home() {
       <main id="main-content">
         <section className="hero page-shell" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <p className="hero-kicker">咖啡、輕食，還有坐一下的時間</p>
+            <p className="hero-kicker">中壢咖啡廳｜咖啡、輕食，還有坐一下的時間</p>
             <h1 id="hero-title">想喝杯咖啡，<br />就到買咖啡坐坐。</h1>
             <p className="hero-intro">
-              買咖啡位於桃園市中壢區中央東路 52 號。這裡不用對著手機掃碼，店員會直接幫你點餐、陪你聊兩句；座位寬敞，也有 15 人包廂可以聚會、開會。
+              買咖啡位於桃園市中壢區中央東路 52 號，{site.access.walk}。這裡不用對著手機掃碼，店員會直接幫你點餐、陪你聊兩句；座位寬敞，也有 15 人包廂可以聚會、開會。
             </p>
             <div className="hero-location-summary">
               <p className="hero-address">{site.address.display}</p>
@@ -95,7 +95,10 @@ export default function Home() {
           </div>
           <div>
             <p>
-              現在的咖啡有手沖、義式，各種沖煮方式。不知道怎麼選沒關係，跟店員聊聊你喜歡的味道就好。咖啡、輕食和甜點的選擇，請以當日菜單為準。
+              精品半手沖、美式、拿鐵，各種沖煮方式都有。不知道怎麼選沒關係，跟店員聊聊你喜歡的味道就好。平日早上 08:00–11:00 有 49 元起的早餐自由配，貝果、佛卡夏和甜點全天都能點；實際品項請以當日菜單為準。
+            </p>
+            <p>
+              喜歡店裡的咖啡，也可以帶<Link href="/coffee">咖啡豆或濾掛</Link>回家。
             </p>
             <p className="menu-platform-note">
               iCHEF 公開頁供瀏覽菜單；訂購／付款依門市或該官方頁公告為準。
@@ -109,7 +112,7 @@ export default function Home() {
             <figure className="scene-image image-frame">
               <Image
                 src="/brand/barista-brand-scene.webp"
-                alt="咖啡沖煮的品牌情境圖"
+                alt="手沖咖啡沖煮的品牌情境圖，非店內實景"
                 fill
                 sizes="(max-width: 720px) 100vw, 48vw"
               />
@@ -129,7 +132,7 @@ export default function Home() {
           <figure className="space-image image-frame">
             <Image
               src="/images/store-01.jpg"
-              alt="買咖啡店內的座位與動線"
+              alt="買咖啡中壢店內寬敞的座位與走道"
               fill
               sizes="(max-width: 720px) 100vw, 45vw"
             />
@@ -138,7 +141,7 @@ export default function Home() {
             <p className="section-label">空間與包廂</p>
             <h2 id="space-title">座位寬一點，聊天久一點。</h2>
             <p>
-              一個人停一下，或和朋友坐一會，座位都留得大而寬敞。人多的時候，店內有一間可容納 15 人的包廂，提供電視，可以聚會、看影片，也能當會議室使用。包廂與訂位細節，歡迎來電或用 LINE 詢問。
+              一個人停一下，或和朋友坐一會，座位都留得大而寬敞。人多的時候，店內有一間可容納 15 人的包廂，提供電視，可以聚會、看影片，也能當會議室使用。包廂與訂位細節，歡迎來電或用 LINE 詢問；怎麼來、能坐多久，請看<Link href="/visit">交通與來店指南</Link>。
             </p>
             <VisitDetails />
           </div>

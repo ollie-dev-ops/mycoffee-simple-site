@@ -2,8 +2,9 @@ export const site = {
   brandName: "買咖啡 MyCoffee",
   businessName: "買咖啡 MyCoffee | 咖啡輕食",
   alternateNames: ["買咖啡", "MyCoffee", "MyCoffee Taiwan", "mycoffeetaiwan"],
-  title: "買咖啡 MyCoffee｜中壢咖啡輕食・15 人包廂可聚會開會",
-  description: "買咖啡 MyCoffee 位於桃園市中壢區中央東路 52 號。從迪麥便利商店、法市咖啡一路走來，二十年前把風靡一時的榛果咖啡帶進台灣；如今第二代重新開店：不必掃碼，店員親自點餐聊天，座位寬敞，另有 15 人包廂附電視，可聚會、可開會。",
+  title: "買咖啡 MyCoffee｜中壢咖啡廳・咖啡輕食、早餐與 15 人包廂",
+  description:
+    "中壢火車站步行約 5 分鐘的咖啡廳，位於桃園市中壢區中央東路 52 號。精品半手沖、義式咖啡、平日 49 元起早餐與貝果輕食；不用掃碼，店員面對面點餐，座位寬敞，另有 15 人包廂可聚會、開會。",
   story: "買咖啡的前身是迪麥便利商店，後來開了法市咖啡。二十年前，我們把當時風靡一時的榛果風味咖啡豆帶進台灣。中間休息了一段時間，如今由兒子接手，在中壢中央東路重新開了新一代的買咖啡：咖啡再次流行，手沖、義式等各種沖煮方式都有人愛；我們不走掃碼點餐，而是保留店員面對面點餐、聊天的人情服務，座位大而寬敞，並有可容納 15 人、附電視、可當會議室的包廂。",
   slogan: "不用對著手機掃碼，來這裡有人陪你聊聊。",
   origin: "https://mycoffeetaiwan.com",
@@ -17,6 +18,13 @@ export const site = {
     postalCode: "320",
     country: "TW",
   },
+  // Walking time: Instagram bio; landmark: printed on the store's own packaging labels.
+  access: {
+    walk: "中壢火車站步行約 5 分鐘",
+    landmark: "國光客運中壢總站旁",
+  },
+  // OpenStreetMap house node for 中央東路 52 號 (Google Maps pin not machine-readable).
+  geo: { latitude: 24.95641, longitude: 121.22529 },
   hours: {
     open: [
       {
@@ -41,15 +49,19 @@ export const site = {
       dates: ["2026-12-20", "2027-01-01"],
     },
   },
+  breakfast: "平日（週二～五）08:00–11:00，一杯飲料＋甜甜圈或貝果，49 元起自由配",
   links: {
     menu: "https://shop.ichefpos.com/store/139TPDhT/ordering",
     reserve: "https://shop.ichefpos.com/store/139TPDhT/reserve",
-    maps: "https://www.google.com/maps/search/?api=1&query=%E6%A1%83%E5%9C%92%E5%B8%82%E4%B8%AD%E5%A3%A2%E5%8D%80%E4%B8%AD%E5%A4%AE%E6%9D%B1%E8%B7%AF52%E8%99%9F",
+    // Google Business Profile (CID), so "導航" opens the shop listing rather than a bare address.
+    maps: "https://www.google.com/maps?cid=8784052327471450092",
     instagram: "https://www.instagram.com/mycoffeetaiwan/",
     facebook: "https://www.facebook.com/mycoffeetaiwan/",
     threads: "https://www.threads.com/@mycoffeetaiwan",
     line: "https://line.me/R/ti/p/@925tnupb",
     breakfast: "https://mai-coffee-breakfast.blackbean4096.chatgpt.site/",
+    ubereats: "https://www.ubereats.com/tw/store/%E8%B2%B7%E5%92%96%E5%95%A1/zGJgL-JiWiCUIN8tF7EAdg",
+    foodpanda: "https://www.foodpanda.com.tw/restaurant/cx7j/mai-ka-pei-mycoffee-cx7j",
   },
 } as const
 
@@ -81,6 +93,7 @@ export const cafeSchema = {
     postalCode: site.address.postalCode,
     addressCountry: site.address.country,
   },
+  geo: { "@type": "GeoCoordinates", ...site.geo },
   hasMap: site.links.maps,
   openingHoursSpecification: site.hours.open.map((h) => ({
     "@type": "OpeningHoursSpecification",
@@ -98,20 +111,62 @@ export const cafeSchema = {
   })),
   menu: site.links.menu,
   acceptsReservations: true,
-  servesCuisine: ["咖啡", "手沖咖啡", "輕食", "甜點"],
+  priceRange: "NT$50–200",
+  servesCuisine: ["咖啡", "手沖咖啡", "早餐", "貝果", "輕食", "甜點"],
   amenityFeature: [
     { "@type": "LocationFeatureSpecification", name: "15 人包廂", value: true },
     { "@type": "LocationFeatureSpecification", name: "包廂電視（可作會議室）", value: true },
     { "@type": "LocationFeatureSpecification", name: "寬敞座位", value: true },
     { "@type": "LocationFeatureSpecification", name: "店員面對面點餐", value: true },
   ],
-  sameAs: [site.links.instagram, site.links.facebook, site.links.threads, site.links.line],
+  // Public profiles only; the LINE add-friend link is a contact action, not a profile.
+  sameAs: [
+    site.links.maps,
+    site.links.instagram,
+    site.links.facebook,
+    site.links.threads,
+    site.links.ubereats,
+    site.links.foodpanda,
+  ],
+}
+
+// Page-level JSON-LD: the page entity plus the shared cafe entity it is about.
+export function pageGraph(type: string, path: string, name: string, description: string, ...extra: object[]) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": type,
+        "@id": `${site.origin}${path}#page`,
+        url: `${site.origin}${path}`,
+        name,
+        description,
+        inLanguage: "zh-TW",
+        isPartOf: { "@id": `${site.origin}/#website` },
+        about: { "@id": `${site.origin}/#cafe` },
+      },
+      { ...cafeSchema, "@context": undefined },
+      ...extra,
+    ],
+  }
 }
 
 export const faqs = [
   {
     q: "買咖啡 MyCoffee 在哪裡？營業時間是？",
-    a: `買咖啡位於${site.address.display}。${hoursSummary}。`,
+    a: `買咖啡位於${site.address.display}，${site.access.walk}、${site.access.landmark}。${hoursSummary}。`,
+  },
+  {
+    q: "有早餐嗎？",
+    a: `有。${site.breakfast}；可以到店點，也可以先用 LINE 預訂、到店取餐。週末 10:00 開門，沒有早餐時段，可以點貝果、佛卡夏等輕食。`,
+  },
+  {
+    q: "有手沖咖啡嗎？",
+    a: "有精品半手沖，豆子從明亮果香的淺焙到香甜順口的深焙都有，不確定怎麼選，跟店員說說你喜歡的味道就好。也有美式、拿鐵等義式咖啡。",
+  },
+  {
+    q: "可以買咖啡豆或濾掛咖啡嗎？",
+    a: "可以。店裡的咖啡豆有 100g 與半磅可選，也有單包濾掛與 10 包裝的濾掛盒，適合自己喝或送人。品項與價格以門市與 iCHEF 菜單為準。",
   },
   {
     q: "需要掃碼點餐嗎？",
@@ -132,5 +187,32 @@ export const faqs = [
   {
     q: "有外帶或外送嗎？",
     a: "店內提供內用與外帶；外送資訊請洽門市。",
+  },
+] as const
+
+export const visitFaqs = [
+  {
+    q: "從中壢火車站怎麼走？",
+    a: `${site.access.walk}，就在${site.access.landmark}。用 Google 地圖搜尋「買咖啡 MyCoffee」或點本頁的「導航到店」最準。`,
+  },
+  {
+    q: "可以待多久？有低消嗎？",
+    a: "目前不限時、無低消，點一杯飲料就可以慢慢坐。假日或人多時若有調整，以現場公告為準。",
+  },
+  {
+    q: "有插座嗎？適合讀書或用筆電嗎？",
+    a: "有插座座位，桌面寬，看書、用筆電都方便。座位不保留，想坐插座旁可以來店時跟店員說一聲。",
+  },
+  {
+    q: "一個人去會不會尷尬？",
+    a: "不會。一個人來喝杯咖啡、吃個貝果再去上班上課，剛剛好；店員會直接幫你點餐，不用研究手機介面。",
+  },
+  {
+    q: "包廂怎麼預約？要包場費嗎？",
+    a: "包廂可容納 15 人、附電視。日期、人數與餐飲安排請來電或用 LINE 詢問，費用依當次安排說明。",
+  },
+  {
+    q: "週一有開嗎？",
+    a: `週一公休。另外 ${site.hours.holidays.label} 公休；臨時異動請看 Instagram 限時動態。`,
   },
 ] as const

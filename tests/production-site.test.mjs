@@ -12,7 +12,7 @@ let serverReady = false
 const expectedLinks = {
   menu: "https://shop.ichefpos.com/store/139TPDhT/ordering",
   reserve: "https://shop.ichefpos.com/store/139TPDhT/reserve",
-  maps: "https://www.google.com/maps/search/?api=1&query=%E6%A1%83%E5%9C%92%E5%B8%82%E4%B8%AD%E5%A3%A2%E5%8D%80%E4%B8%AD%E5%A4%AE%E6%9D%B1%E8%B7%AF52%E8%99%9F",
+  maps: "https://www.google.com/maps?cid=8784052327471450092",
   instagram: "https://www.instagram.com/mycoffeetaiwan/",
   facebook: "https://www.facebook.com/mycoffeetaiwan/",
 }
@@ -137,7 +137,7 @@ test("the homepage integrates verified dine-in, takeout, and delivery clarity", 
   const response = await fetch(origin)
   const html = await response.text()
 
-  assert.match(html, /<nav class="site-nav" aria-label="頁面導覽"><a href="\/story">品牌故事<\/a><a href="\/#coffee">咖啡與輕食<\/a><a href="\/#space">空間與包廂<\/a><a href="\/#visit">來店資訊<\/a><\/nav>/)
+  assert.match(html, /<nav class="site-nav" aria-label="頁面導覽"><a href="\/story">品牌故事<\/a><a href="\/#coffee">咖啡與輕食<\/a><a href="\/coffee">咖啡豆與濾掛<\/a><a href="\/visit">交通與來店<\/a><\/nav>/)
 
   // Integrated service context
   assert.match(html, /店內提供內用與外帶；外送資訊請洽門市/)
@@ -152,7 +152,7 @@ test("the homepage exposes canonical search and verified cafe data", async () =>
   const html = await (await fetch(origin)).text()
 
   assert.match(html, /<link rel="canonical" href="https:\/\/mycoffeetaiwan\.com\/?"/)
-  assert.match(html, /<meta property="og:title" content="買咖啡 MyCoffee｜中壢咖啡輕食・15 人包廂可聚會開會"/)
+  assert.match(html, /<meta property="og:title" content="買咖啡 MyCoffee｜中壢咖啡廳・咖啡輕食、早餐與 15 人包廂"/)
   assert.match(html, /<meta name="twitter:card" content="summary_large_image"/)
   assert.match(html, /application\/ld\+json/)
   assert.match(html, /"@type":"CafeOrCoffeeShop"/)
@@ -166,7 +166,10 @@ test("the homepage exposes canonical search and verified cafe data", async () =>
   assert.match(html, /"validFrom":"2027-01-01","validThrough":"2027-01-01","opens":"00:00","closes":"00:00"/)
   assert.match(html, /"@type":"FAQPage"/)
   assert.match(html, /"@type":"WebSite"/)
-  assert.doesNotMatch(html, /"priceRange"|aggregateRating|reviewCount/)
+  assert.match(html, /"geo":\{"@type":"GeoCoordinates"/)
+  assert.match(html, /"sameAs":\["https:\/\/www\.google\.com\/maps\?cid=8784052327471450092"/)
+  // Self-written reviews/ratings are not allowed in structured data.
+  assert.doesNotMatch(html, /aggregateRating|reviewCount|"Review"/i)
 })
 
 test("the story page tells the brand lineage and labels generated scenes", async () => {
@@ -239,7 +242,47 @@ test("robots and sitemap expose the public pages", async () => {
   assert.match(sitemap, /<loc>https:\/\/mycoffeetaiwan\.com\/<\/loc>/)
   assert.match(sitemap, /<loc>https:\/\/mycoffeetaiwan\.com\/story<\/loc>/)
   assert.match(sitemap, /<loc>https:\/\/mycoffeetaiwan\.com\/links<\/loc>/)
+  assert.match(sitemap, /<loc>https:\/\/mycoffeetaiwan\.com\/visit<\/loc>/)
+  assert.match(sitemap, /<loc>https:\/\/mycoffeetaiwan\.com\/coffee<\/loc>/)
+  assert.match(sitemap, /<lastmod>/)
   assert.doesNotMatch(sitemap, /bean-match|prototype/)
+})
+
+test("every public page has its own title, description and canonical", async () => {
+  const titles = new Set()
+  const descriptions = new Set()
+
+  for (const path of ["/", "/story", "/visit", "/coffee", "/links"]) {
+    const response = await fetch(`${origin}${path}`)
+    const html = await response.text()
+    const title = html.match(/<title>([^<]+)<\/title>/)?.[1]
+    const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1]
+
+    assert.equal(response.status, 200, path)
+    assert(title && !titles.has(title), `${path} title: ${title}`)
+    assert(description && !descriptions.has(description), `${path} description`)
+    assert.match(html, new RegExp(`<link rel="canonical" href="https://mycoffeetaiwan\\.com${path === "/" ? "/?" : path}"`), path)
+    titles.add(title)
+    descriptions.add(description)
+  }
+})
+
+test("the visit guide answers how to get there and how long to stay", async () => {
+  const html = await (await fetch(`${origin}/visit`)).text()
+
+  assert.match(html, /中壢火車站步行約 5 分鐘/)
+  assert.match(html, /國光客運中壢總站旁/)
+  assert.match(html, /"@type":"FAQPage"/)
+  assert.match(html, /08:00–11:00/)
+})
+
+test("the coffee page lists beans, drip bags and the holiday gift box", async () => {
+  const html = await (await fetch(`${origin}/coffee`)).text()
+
+  assert.match(html, /向晴/)
+  assert.match(html, /濾掛/)
+  assert.match(html, /聖誕禮盒/)
+  assert.doesNotMatch(html, /AI 生成情境示意/)
 })
 
 test("responses include the conservative security baseline", async () => {

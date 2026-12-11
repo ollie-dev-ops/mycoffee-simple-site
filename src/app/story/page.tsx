@@ -2,13 +2,13 @@ import type { Metadata } from "next"
 import Image from "next/image"
 
 import { ExternalLink, JsonLd, SiteFooter, SiteHeader } from "@/components/site-chrome"
-import { cafeSchema, hoursSummary, site } from "@/config/site"
+import { hoursSummary, pageGraph, site } from "@/config/site"
 
 import "../home.css"
 
-const title = "品牌故事｜從迪麥便利商店、法市咖啡到買咖啡 MyCoffee"
+const title = "品牌故事｜從迪麥便利商店、法市咖啡到中壢買咖啡 MyCoffee"
 const description =
-  "買咖啡 MyCoffee 的故事：從迪麥便利商店、法市咖啡，到二十年前把風靡一時的榛果咖啡帶進台灣；休息一段時間後，由第二代在中壢重新開店，堅持店員面對面點餐的人情服務。"
+  "買咖啡 MyCoffee 的故事：從迪麥便利商店、法市咖啡，到二十年前把風靡一時的榛果咖啡帶進台灣；休息一段時間後，由第二代在中壢火車站附近重新開店，保留店員面對面點餐、聊天的人情味。"
 
 export const metadata: Metadata = {
   title,
@@ -35,7 +35,7 @@ const chapters = [
     alt: "復古咖啡館桌上的一杯榛果拿鐵（AI 生成情境示意）",
     body: [
       "後來我們開了咖啡廳「法市咖啡」，也把當年風靡一時的榛果風味咖啡豆帶進台灣。豆袋一打開，整間店都是甜甜的堅果香。",
-      "對很多人來說，那是第一次坐進咖啡館、第一次點一杯「有味道的咖啡」。",
+      "對很多人來說，那是第一次坐進咖啡館、第一次點一杯「有味道的咖啡」。我們記得的不是生意多好，而是客人捧著杯子、慢慢說話的樣子。",
     ],
   },
   {
@@ -51,8 +51,25 @@ const chapters = [
     title: "兒子接手，新一代的買咖啡",
     body: [
       "這幾年，咖啡又熱了起來。手沖、義式，各種沖煮方式都有人研究；咖啡店越開越多，點餐也越來越快——掃個碼、按幾下，飲料就來了。",
-      "兒子決定回來接手，在中壢中央東路重新開店，取了一個最直白的名字：買咖啡。想喝咖啡，就來買咖啡。",
+      "兒子決定回來接手，在中壢中央東路、離火車站走路幾分鐘的地方重新開店，取了一個最直白的名字：買咖啡。想喝咖啡，就來買咖啡。",
       "咖啡可以跟著時代進步，但我們想留下老店的那一套：有人看著你點餐，跟你聊聊今天想喝什麼。",
+    ],
+  },
+  {
+    label: "在中壢的一天",
+    title: "早上趕路，下午坐坐，傍晚聚聚",
+    body: [
+      "早上八點，車站那頭的人潮還在往外湧，有人進門點一份早餐、一杯美式，拿了就去趕車；也有人不急，坐下來把咖啡喝完才出門。",
+      "午後的店裡比較安靜。有人攤開書，有人打開筆電，有人只是靜靜發呆。續一杯，或什麼都不做，都可以。",
+      "到了傍晚，包廂裡可能是一場家庭聚會，也可能是幾個同事在對著電視討論簡報。人多一點的熱鬧，和一個人的安靜，在這裡都放得下。",
+    ],
+  },
+  {
+    label: "我們的咖啡",
+    title: "不必懂咖啡，說說你喜歡的味道就好",
+    body: [
+      "我們的豆子有明亮的、有濃郁的：淺焙的帶著柑橘、莓果或花香，像早晨剛醒的空氣；深一點的有可可、堅果和焦糖，像下午那塊剛好的甜點。",
+      "你不用記住產區和處理法。告訴店員你想要清爽一點還是厚實一點、要不要加奶，我們幫你挑。喜歡的話，再帶一包豆子或濾掛回家，讓那個味道多陪你幾天。",
     ],
   },
 ]
@@ -63,21 +80,7 @@ const promises = [
   { title: "15 人包廂，可聚會也可開會", body: "包廂可容納 15 人並提供電視，家庭聚會、朋友聚餐、小型會議或簡報都適合。歡迎來電或用 LINE 詢問預約。" },
 ]
 
-const structuredData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "AboutPage",
-      "@id": `${site.origin}/story#page`,
-      url: `${site.origin}/story`,
-      name: title,
-      description,
-      inLanguage: "zh-TW",
-      about: { "@id": `${site.origin}/#cafe` },
-    },
-    { ...cafeSchema, "@context": undefined },
-  ],
-}
+const structuredData = pageGraph("AboutPage", "/story", title, description)
 
 export default function StoryPage() {
   return (

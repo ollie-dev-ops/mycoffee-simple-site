@@ -18,8 +18,8 @@ export function SiteHeader() {
         <nav className="site-nav" aria-label="頁面導覽">
           <Link href="/story">品牌故事</Link>
           <Link href="/#coffee">咖啡與輕食</Link>
-          <Link href="/#space">空間與包廂</Link>
-          <Link href="/#visit">來店資訊</Link>
+          <Link href="/coffee">咖啡豆與濾掛</Link>
+          <Link href="/visit">交通與來店</Link>
         </nav>
       </header>
     </>
@@ -32,7 +32,7 @@ export function SiteFooter() {
       <div className="site-footer-inner page-shell">
         <div>
           <p className="footer-name">買咖啡 MyCoffee｜咖啡輕食</p>
-          <address>{site.address.display}</address>
+          <address>{site.address.display}（{site.access.walk}）</address>
         </div>
         <nav aria-label="聯絡與社群">
           <a href={`tel:${site.telephone}`}>{site.displayPhone}</a>
@@ -42,6 +42,8 @@ export function SiteFooter() {
           <ExternalLink href={site.links.facebook}>Facebook</ExternalLink>
           <ExternalLink href={site.links.threads}>Threads</ExternalLink>
           <Link href="/story">品牌故事</Link>
+          <Link href="/coffee">咖啡豆與濾掛</Link>
+          <Link href="/visit">交通與來店</Link>
           <Link href="/links">所有連結</Link>
         </nav>
       </div>

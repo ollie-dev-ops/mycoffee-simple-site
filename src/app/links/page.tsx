@@ -6,11 +6,14 @@ import { hoursRows, site } from "@/config/site"
 
 import "./links.css"
 
+const title = "買咖啡 MyCoffee 連結｜LINE、早餐預訂、點餐、訂位與導航"
+const description = "買咖啡 MyCoffee（中壢中央東路 52 號）的所有連結：加入 LINE、49 元早餐預訂、iCHEF 線上點餐與訂位、Google 地圖導航，以及 Instagram、Facebook、Threads。"
+
 export const metadata: Metadata = {
-  title: `${site.brandName}｜連結`,
-  description: "加入 LINE、線上點餐、訂位、導航，以及 MyCoffee 的 Instagram、Facebook、Threads。",
+  title,
+  description,
   alternates: { canonical: "/links" },
-  openGraph: { title: `${site.brandName}｜連結`, description: "加入 LINE、線上點餐、訂位、導航與社群。", url: "/links", images: ["/opengraph-image.jpg"] },
+  openGraph: { title, description, url: "/links", images: ["/opengraph-image.jpg"] },
 }
 
 // Stroke icons in lucide style (24×24); no icon dependency installed.
