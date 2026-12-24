@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${site.origin}/visit`, lastModified: "2026-12-15", changeFrequency: "monthly", priority: 0.9 },
     { url: `${site.origin}/meeting`, lastModified: "2026-12-15", changeFrequency: "monthly", priority: 0.9 },
     { url: `${site.origin}/breakfast`, lastModified: "2026-12-15", changeFrequency: "monthly", priority: 0.9 },
-    { url: `${site.origin}/coffee`, lastModified: "2026-12-13", changeFrequency: "weekly", priority: 0.8 },
+    { url: `${site.origin}/coffee`, lastModified: "2026-12-24", changeFrequency: "weekly", priority: 0.8 },
     { url: `${site.origin}/story`, lastModified: "2026-12-13", changeFrequency: "monthly", priority: 0.8 },
     { url: `${site.origin}/links`, lastModified: "2026-12-15", changeFrequency: "monthly", priority: 0.5 },
   ]

@@ -377,7 +377,7 @@ test("group enquiries and breakfast pickups lead to the right channels", async (
   assert(menu.includes(`${site.morning.price + site.morning.latteUpgrade + site.morning.creamCheese} 元`))
 })
 
-test("the coffee page leads with in-store drip bags before the bean list and the gift box", async () => {
+test("the coffee page leads with in-store drip bags before the bean list, with no expired gift box", async () => {
   const html = await (await fetch(`${origin}/coffee`)).text()
   const home = await (await fetch(origin)).text()
 
@@ -390,8 +390,9 @@ test("the coffee page leads with in-store drip bags before the bean list and the
   assert.match(drip, /蝦皮濾掛 10 入・藝妓或百韻，(?:<\/span><span>)?和店內節慶組合不同/)
   assert(hrefsFrom(home).has("/coffee#drip"))
   assert(home.includes(site.coffee.drip.made))
-  assert.match(html, /聖誕禮盒/)
+  assert.doesNotMatch(html, /聖誕|禮盒|id="gift"/)
   assert.doesNotMatch(html, /AI 生成情境示意/)
+  assert.doesNotMatch(await (await fetch(`${origin}/llms.txt`)).text(), /聖誕|禮盒/)
 })
 
 test("responses include the conservative security baseline", async () => {

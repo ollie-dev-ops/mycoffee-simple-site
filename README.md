@@ -11,7 +11,7 @@ https://mycoffeetaiwan.com — Next.js 16（App Router），部署在 Vercel。
 | `/visit` | 交通與來店指南：車站距離、營業時間、早餐時段、座位與包廂、來店 FAQ |
 | `/meeting` | 15 人包廂與會議空間：設備、電話與 LINE 詢問方式 |
 | `/breakfast` | 平日早餐：供應時間、搭配與預訂取餐 |
-| `/coffee` | 咖啡豆、濾掛與季節禮盒 |
+| `/coffee` | 咖啡豆與濾掛 |
 | `/links` | 社群自介用連結頁：LINE、iCHEF 點餐/訂位、導航、電話、IG/FB/Threads |
 | `/privacy` | 隱私權說明：Google Analytics 與 Cookie 用途、Cookie 設定、外部網站（`noindex`，不列入 sitemap、不統計） |
 | `/llms.txt` | 給 AI 助理與 AI 搜尋的品牌事實摘要（[llms.txt](https://llmstxt.org)） |

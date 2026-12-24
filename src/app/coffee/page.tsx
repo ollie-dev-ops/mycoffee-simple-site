@@ -6,9 +6,9 @@ import { pageGraph, site } from "@/config/site"
 
 import "../home.css"
 
-const { beans, drip, gift, sizes, storeDripBox } = site.coffee
-const title = `咖啡豆與濾掛｜中壢現磨濾掛、咖啡豆、${gift.shortName}・買咖啡 MyCoffee`
-const description = `買咖啡 MyCoffee 的濾掛咖啡${drip.made}，蝦皮 ${drip.shopCount} 入有${drip.shopPicks.map((p) => p.name).join("、")}兩種口味。中壢門市也賣咖啡豆（${sizes.join("、")}），淺焙帶柑橘花香，深焙有可可焦糖。${gift.name} ${gift.tiers.map((t) => t.price).join("／")} 元，${gift.orderBy} 前店內或 LINE 預訂。`
+const { beans, drip, sizes, storeDripBox } = site.coffee
+const title = "咖啡豆與濾掛｜中壢現磨濾掛、咖啡豆・買咖啡 MyCoffee"
+const description = `買咖啡 MyCoffee 的濾掛咖啡${drip.made}，蝦皮 ${drip.shopCount} 入有${drip.shopPicks.map((p) => p.name).join("、")}兩種口味。中壢門市也賣咖啡豆（${sizes.join("、")}），淺焙帶柑橘花香，深焙有可可焦糖。`
 
 export const metadata: Metadata = {
   title,
@@ -69,7 +69,7 @@ export default function CoffeePage() {
             <p className="shop-note">{site.dripShopNote.map((phrase) => <span key={phrase}>{phrase}</span>)}</p>
           </div>
           <p className="drip-store">
-            想多試幾種，來門市買：可以單包買，或選 {storeDripBox} 包入、口味隨機搭配的「風味典藏」濾掛盒。送禮另有固定組合的<a href="#gift">{gift.name}</a>。
+            想多試幾種，來門市買：可以單包買，或選 {storeDripBox} 包入、口味隨機搭配的「風味典藏」濾掛盒。
           </p>
         </section>
 
@@ -88,36 +88,6 @@ export default function CoffeePage() {
           <p className="story-lead">
             豆單隨季節調整，價格和現貨以門市與 <ExternalLink href={site.links.menu}>iCHEF 菜單</ExternalLink>為準。買豆時可以請店員幫你磨好。
           </p>
-        </section>
-
-        <section id="gift" className="space page-shell" aria-labelledby="gift-title">
-          <figure className="space-image image-frame">
-            <Image
-              src="/coffee/drip-box-real.webp"
-              alt="貼有買咖啡標籤的牛皮紙盒，標示中央東路 52 號"
-              fill
-              sizes="(max-width: 720px) 100vw, 45vw"
-            />
-          </figure>
-          <div className="space-copy">
-            <p className="section-label">{gift.name}</p>
-            <h2 id="gift-title">交換禮物、送同事，送一盒濾掛。</h2>
-            <p>每盒 {gift.perBox} 包濾掛，{gift.tiers.length} 種組合：</p>
-            <ul>
-              {gift.tiers.map((t) => (
-                <li key={t.name}>
-                  <strong>{t.name} {t.price} 元</strong>（{t.taste}）：{t.mix}
-                </li>
-              ))}
-            </ul>
-            <p>
-              {gift.orderBy} 前到店或用 LINE 預訂，需先付清或付訂金，{gift.pickupFrom} 起取貨。也可以寄送，滿 {gift.freeShippingOver} 元免運，未滿運費另計。
-            </p>
-            <p>企業團購 {gift.bulk}，{gift.bulkCutoff} 截單。{gift.orderBy} 之後，現場有貨就賣。</p>
-            <div className="visit-actions visit-actions--compact">
-              <ExternalLink className="action action--primary" href={site.links.line}>LINE 預訂禮盒</ExternalLink>
-            </div>
-          </div>
         </section>
       </main>
 
