@@ -45,7 +45,7 @@ const morning = {
 
 const capacity = 15
 
-// Beans and the current gift box. Bean notes: ops/menu-data/coffee-beans-2026-11-26.json in the MyCoffee ops repo.
+// Beans and drip bags. Bean notes: ops/menu-data/coffee-beans-2026-11-26.json in the MyCoffee ops repo.
 const coffee = {
   sizes: ["100g", "半磅"],
   // In-store 風味典藏 random box; the Shopee listing is a different product (see dripShopNote).
@@ -72,22 +72,6 @@ const coffee = {
     { name: "納蘭荷", roast: "深焙", notes: "甜感・堅果・焦糖", about: "香甜順口，不太酸，喜歡厚實口感的人可以從這支開始。" },
     { name: "極品義式", roast: "中焙", notes: "巧克力・堅果・焦糖", about: "店裡美式與拿鐵的日常用豆，濃郁、穩定。" },
   ],
-  // Seasonal gift box; dates are the promotion's own M/D wording.
-  gift: {
-    name: "2026 聖誕禮盒",
-    shortName: "聖誕濾掛禮盒",
-    perBox: 10,
-    tiers: [
-      { name: "經典", price: 199, mix: "極品義式 5 包＋百韻 5 包", taste: "濃郁順口" },
-      { name: "精選", price: 299, mix: "百韻 5 包＋耶加雪菲或向晴 5 包", taste: "一濃一亮" },
-      { name: "臻選", price: 399, mix: "水洗藝妓或花香瑰夏 5 包＋耶加雪菲或向晴 5 包", taste: "花香柑橘" },
-    ],
-    orderBy: "12/20",
-    pickupFrom: "12/15",
-    freeShippingOver: "1,500",
-    bulk: "10 盒 95 折、20 盒 9 折",
-    bulkCutoff: "12/15",
-  },
 }
 
 export const site = {
